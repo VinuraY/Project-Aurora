@@ -26,7 +26,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <link rel="stylesheet" href="css/tokens.css">
@@ -70,6 +70,73 @@
       </div>
     </section>
 
+    <!-- ── Live Regional Agri-Weather Ticker ── -->
+    <div class="weather-ticker" aria-label="Live Regional Weather & Telemetry">
+      <div class="weather-ticker__inner">
+        <div class="weather-ticker__item">
+          <span class="weather-ticker__tag">Nuwara Eliya (Tea):</span> 18°C · Rain 15% · Soil pH 5.8 (Optimal)
+        </div>
+        <div class="weather-ticker__item">
+          <span class="weather-ticker__tag">Kurunegala (Paddy):</span> 29°C · Humidity 72% · Canal Flow Active
+        </div>
+        <div class="weather-ticker__item">
+          <span class="weather-ticker__tag">Jaffna (Coconut):</span> 31°C · Soil Moisture 64% · Wind 14km/h
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Interactive ROI Calculator Section ── -->
+    <section class="section section--surface" aria-labelledby="roi-heading">
+      <div class="container">
+        <div class="text-center section-header js-reveal">
+          <span class="eyebrow">Interactive Calculator</span>
+          <h2 class="section-title" id="roi-heading">Calculate Your Projected Water &amp; LKR Savings</h2>
+          <p class="section-intro">Estimate your annual water reduction and operational cost savings by automating your field irrigation with Project Aurora.</p>
+        </div>
+
+        <div class="roi-calculator js-reveal">
+          <div class="roi-grid">
+            <!-- Inputs -->
+            <div>
+              <div class="roi-field">
+                <label for="roi-acres" class="roi-label">Select Cultivated Farm Size (Acres):</label>
+                <input type="range" id="roi-acres" class="roi-slider" min="1" max="100" value="15" step="1">
+                <div style="display: flex; justify-content: space-between; font-size: var(--text-xs); color: var(--color-text-muted);">
+                  <span>1 Acre</span>
+                  <strong id="roi-acres-val" style="color: var(--color-primary); font-size: var(--text-base);">15 Acres</strong>
+                  <span>100 Acres</span>
+                </div>
+              </div>
+              <div class="roi-field">
+                <label for="crop-type" class="roi-label">Primary Crop Type:</label>
+                <select id="crop-type" class="form__select">
+                  <option value="tea">Sri Lankan Tea Plantation</option>
+                  <option value="paddy">Rice / Paddy Field</option>
+                  <option value="coconut">Coconut Estate</option>
+                  <option value="polyhouse">Smart Greenhouse / Polyhouse</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Results -->
+            <div class="roi-results">
+              <div class="roi-stat">
+                <div class="roi-stat__label">Projected Annual Water Savings</div>
+                <div class="roi-stat__num" id="roi-water-saved">675,000 Liters</div>
+              </div>
+              <div class="roi-stat">
+                <div class="roi-stat__label">Estimated Annual Cost Savings</div>
+                <div class="roi-stat__num" id="roi-lkr-saved">LKR 2,700,000</div>
+              </div>
+              <a href="contact.html" class="btn btn--accent mt-16">
+                Request Custom Proposal for Your Land
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ── Services Zigzag ── -->
     <section class="section" aria-labelledby="our-services-heading">
       <div class="container text-center section-header js-reveal mb-48">
@@ -84,7 +151,7 @@
           <img
             src="assets/generated/services/irrigation-card.png"
             alt="Smart drip irrigation control system installed in a Sri Lankan field with automated valve controllers"
-            class="zigzag__image"
+            class="zigzag__image shape-arch"
             loading="lazy"
             width="600"
             height="450"
@@ -107,7 +174,7 @@
           <img
             src="assets/generated/services/soil-sensor-card.png"
             alt="Multi-depth IoT soil sensor stake inserted in agricultural soil measuring moisture and electrical conductivity"
-            class="zigzag__image"
+            class="zigzag__image shape-arch"
             loading="lazy"
             width="600"
             height="450"
@@ -130,7 +197,7 @@
           <img
             src="assets/generated/services/pest-detection-card.png"
             alt="Agricultural drone scanning crop rows for signs of disease and pest infestation using AI image analysis"
-            class="zigzag__image"
+            class="zigzag__image shape-arch"
             loading="lazy"
             width="600"
             height="450"
@@ -153,7 +220,7 @@
           <img
             src="assets/generated/gallery/gallery-greenhouse.png"
             alt="Automated greenhouse interior with IoT climate sensors, shade screens, and fogging systems in operation"
-            class="zigzag__image"
+            class="zigzag__image shape-arch"
             loading="lazy"
             width="600"
             height="450"
@@ -176,7 +243,7 @@
           <img
             src="assets/generated/hero/about-hero.png"
             alt="Precision fertigation dosing unit connected to irrigation lines in a commercial plantation"
-            class="zigzag__image"
+            class="zigzag__image shape-arch"
             loading="lazy"
             width="600"
             height="450"
@@ -199,7 +266,7 @@
           <img
             src="assets/generated/services/consulting-card.png"
             alt="Project Aurora farm management software dashboard showing field maps, sensor data, and crop health analytics"
-            class="zigzag__image"
+            class="zigzag__image shape-arch"
             loading="lazy"
             width="600"
             height="450"
@@ -229,7 +296,7 @@
         <img
           src="assets/generated/services/consulting-card.png"
           alt="Project Aurora dashboard interface showing live sensor data, field maps, irrigation schedules, and crop health alerts"
-          class="dashboard-preview__image"
+          class="dashboard-preview__image shape-arch"
           loading="lazy"
           width="1000"
           height="562"

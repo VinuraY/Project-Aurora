@@ -23,7 +23,52 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initTextRotator();
   initImageProtection();
+  initViewfinderTabs();
+  initSectionIndexObserver();
+  initCinematicExperience();
+  initFullscreenNav();
+  initScrollProgress();
+  initROICalculator();
 });
+
+/* ── Interactive ROI & Savings Calculator ───────────────── */
+function initROICalculator() {
+  const acresInput = document.getElementById('roi-acres');
+  const acresVal = document.getElementById('roi-acres-val');
+  const waterSavedVal = document.getElementById('roi-water-saved');
+  const lkrSavedVal = document.getElementById('roi-lkr-saved');
+
+  if (!acresInput || !acresVal || !waterSavedVal || !lkrSavedVal) return;
+
+  function updateROI() {
+    const acres = parseInt(acresInput.value, 10);
+    acresVal.textContent = `${acres} Acres`;
+
+    // 1 Acre saves approx 45,000 Liters annually with smart drip & IoT
+    const waterSaved = acres * 45000;
+    // 1 Acre saves approx LKR 180,000 annually in water, labor, & fertilizer
+    const lkrSaved = acres * 180000;
+
+    waterSavedVal.textContent = `${waterSaved.toLocaleString()} Liters`;
+    lkrSavedVal.textContent = `LKR ${lkrSaved.toLocaleString()}`;
+  }
+
+  acresInput.addEventListener('input', updateROI);
+  updateROI();
+}
+
+/* ── Scroll Progress Bar ───────────────────────────────── */
+function initScrollProgress() {
+  const progressBar = document.querySelector('.scroll-progress');
+  if (!progressBar) return;
+
+  window.addEventListener('scroll', () => {
+    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (totalHeight <= 0) return;
+    const progress = (window.scrollY / totalHeight) * 100;
+    progressBar.style.width = `${Math.min(progress, 100)}%`;
+  }, { passive: true });
+}
 
 /* ── Image Protection ───────────────────────────────────── */
 function initImageProtection() {
@@ -379,4 +424,116 @@ function validateField(input) {
     if (errEl) errEl.textContent = '';
     return true;
   }
+}
+
+/* ── Viewfinder Tabs ───────────────────────────────────── */
+function initViewfinderTabs() {
+  const tabs = document.querySelectorAll('.hero-tab');
+  const frame = document.querySelector('.viewfinder-frame');
+  if (!tabs.length || !frame) return;
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+
+      const bg = tab.getAttribute('data-bg');
+      if (bg) {
+        frame.style.backgroundImage = `url('${bg}')`;
+      }
+    });
+  });
+}
+
+/* ── Section Index Observer ──────────────────────────────── */
+function initSectionIndexObserver() {
+  const sections = document.querySelectorAll('section, aside');
+  const indexEl = document.querySelector('.floating-index');
+  if (!sections.length || !indexEl) return;
+
+  const total = String(sections.length).padStart(2, '0');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const index = Array.from(sections).indexOf(entry.target) + 1;
+        const current = String(index).padStart(2, '0');
+        indexEl.textContent = `${current} / ${total}`;
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+}
+
+/* ── Fullscreen Navigation Overlay ───────────────────────── */
+function initFullscreenNav() {
+  const trigger = document.querySelector('.floating-menu-trigger');
+  const overlay = document.querySelector('.fullscreen-nav-overlay');
+  if (!trigger || !overlay) return;
+
+  trigger.addEventListener('click', () => {
+    overlay.classList.toggle('is-open');
+    const isOpen = overlay.classList.contains('is-open');
+    trigger.setAttribute('aria-expanded', isOpen);
+    trigger.querySelector('.trigger-text').textContent = isOpen ? 'Close' : 'Menu ≡';
+  });
+}
+
+/* ── Fullscreen Cinematic Slideshow ──────────────────────── */
+function initCinematicExperience() {
+  const slides = document.querySelectorAll('.cinematic-slide');
+  const indexEl = document.querySelector('.cinematic-index');
+  const prevBtn = document.querySelector('.cinematic-prev');
+  const nextBtn = document.querySelector('.cinematic-next');
+
+  if (!slides.length) return;
+
+  let currentIndex = 0;
+  let isScrolling = false;
+
+  function goToSlide(index) {
+    if (index < 0 || index >= slides.length) return;
+
+    slides.forEach((s, i) => {
+      s.classList.toggle('is-active', i === index);
+    });
+
+    currentIndex = index;
+    if (indexEl) {
+      indexEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    }
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+  // Handle Mouse Wheel Slide Transition
+  window.addEventListener('wheel', (e) => {
+    if (isScrolling || document.querySelector('.fullscreen-nav-overlay.is-open')) return;
+
+    if (e.deltaY > 30) {
+      if (currentIndex < slides.length - 1) {
+        isScrolling = true;
+        goToSlide(currentIndex + 1);
+        setTimeout(() => { isScrolling = false; }, 800);
+      }
+    } else if (e.deltaY < -30) {
+      if (currentIndex > 0) {
+        isScrolling = true;
+        goToSlide(currentIndex - 1);
+        setTimeout(() => { isScrolling = false; }, 800);
+      }
+    }
+  }, { passive: true });
+
+  // Handle Keyboard Arrow Navigation
+  window.addEventListener('keydown', (e) => {
+    if (document.querySelector('.fullscreen-nav-overlay.is-open')) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      goToSlide(currentIndex + 1);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      goToSlide(currentIndex - 1);
+    }
+  });
 }
