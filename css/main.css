@@ -337,12 +337,12 @@ button, input, select, textarea {
 .nav__link[aria-current="page"]::after { transform: scaleX(1); }
 
 /* Interior Pages Nav (White text when transparent) */
-.nav--interior:not(.nav--scrolled) .nav__link { color: var(--color-surface); }
-.nav--interior:not(.nav--scrolled) .nav__logo { color: var(--color-surface); }
-.nav--interior:not(.nav--scrolled) .nav__toggle span { background: var(--color-surface); }
-.nav--interior:not(.nav--scrolled) .nav__link:hover { opacity: 0.8; }
-.nav--interior:not(.nav--scrolled) .nav__link[aria-current="page"] { color: var(--color-surface); }
-.nav--interior:not(.nav--scrolled) .nav__link::after { background: var(--color-surface); }
+.nav--interior:not(.nav--scrolled):not(.nav--open) .nav__link { color: var(--color-surface); }
+.nav--interior:not(.nav--scrolled):not(.nav--open) .nav__logo { color: var(--color-surface); }
+.nav--interior:not(.nav--scrolled):not(.nav--open) .nav__toggle span { background: var(--color-surface); }
+.nav--interior:not(.nav--scrolled):not(.nav--open) .nav__link:hover { opacity: 0.8; }
+.nav--interior:not(.nav--scrolled):not(.nav--open) .nav__link[aria-current="page"] { color: var(--color-surface); }
+.nav--interior:not(.nav--scrolled):not(.nav--open) .nav__link::after { background: var(--color-surface); }
 
 .nav__link:focus-visible {
   outline: 2px solid var(--color-primary);
