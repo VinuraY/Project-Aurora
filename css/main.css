@@ -597,6 +597,7 @@ button, input, select, textarea {
   color: var(--color-accent);
   line-height: 1;
   margin-bottom: var(--space-8);
+  font-variant-numeric: tabular-nums;
 }
 
 .stats-bar__label {
