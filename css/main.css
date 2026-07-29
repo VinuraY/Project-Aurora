@@ -591,7 +591,7 @@ button, input, select, textarea {
 .stats-bar__item { text-align: center; padding: var(--space-24); }
 
 .stats-bar__number {
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: var(--text-4xl);
   font-weight: var(--weight-heading);
   color: var(--color-accent);
