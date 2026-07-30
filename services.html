@@ -26,7 +26,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <link rel="stylesheet" href="css/tokens.css">
@@ -67,73 +67,6 @@
         <span class="eyebrow hero-page__eyebrow">What We Build</span>
         <h1 class="hero-page__title">Complete Agri-Automation Solutions</h1>
         <p class="hero-page__desc">Purpose-built hardware, IoT sensors, and management software designed for Sri Lanka's crops and terrain.</p>
-      </div>
-    </section>
-
-    <!-- ── Live Regional Agri-Weather Ticker ── -->
-    <div class="weather-ticker" aria-label="Live Regional Weather & Telemetry">
-      <div class="weather-ticker__inner">
-        <div class="weather-ticker__item">
-          <span class="weather-ticker__tag">Nuwara Eliya (Tea):</span> 18°C · Rain 15% · Soil pH 5.8 (Optimal)
-        </div>
-        <div class="weather-ticker__item">
-          <span class="weather-ticker__tag">Kurunegala (Paddy):</span> 29°C · Humidity 72% · Canal Flow Active
-        </div>
-        <div class="weather-ticker__item">
-          <span class="weather-ticker__tag">Jaffna (Coconut):</span> 31°C · Soil Moisture 64% · Wind 14km/h
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Interactive ROI Calculator Section ── -->
-    <section class="section section--surface" aria-labelledby="roi-heading">
-      <div class="container">
-        <div class="text-center section-header js-reveal">
-          <span class="eyebrow">Interactive Calculator</span>
-          <h2 class="section-title" id="roi-heading">Calculate Your Projected Water &amp; LKR Savings</h2>
-          <p class="section-intro">Estimate your annual water reduction and operational cost savings by automating your field irrigation with Project Aurora.</p>
-        </div>
-
-        <div class="roi-calculator js-reveal">
-          <div class="roi-grid">
-            <!-- Inputs -->
-            <div>
-              <div class="roi-field">
-                <label for="roi-acres" class="roi-label">Select Cultivated Farm Size (Acres):</label>
-                <input type="range" id="roi-acres" class="roi-slider" min="1" max="100" value="15" step="1">
-                <div style="display: flex; justify-content: space-between; font-size: var(--text-xs); color: var(--color-text-muted);">
-                  <span>1 Acre</span>
-                  <strong id="roi-acres-val" style="color: var(--color-primary); font-size: var(--text-base);">15 Acres</strong>
-                  <span>100 Acres</span>
-                </div>
-              </div>
-              <div class="roi-field">
-                <label for="crop-type" class="roi-label">Primary Crop Type:</label>
-                <select id="crop-type" class="form__select">
-                  <option value="tea">Sri Lankan Tea Plantation</option>
-                  <option value="paddy">Rice / Paddy Field</option>
-                  <option value="coconut">Coconut Estate</option>
-                  <option value="polyhouse">Smart Greenhouse / Polyhouse</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Results -->
-            <div class="roi-results">
-              <div class="roi-stat">
-                <div class="roi-stat__label">Projected Annual Water Savings</div>
-                <div class="roi-stat__num" id="roi-water-saved">675,000 Liters</div>
-              </div>
-              <div class="roi-stat">
-                <div class="roi-stat__label">Estimated Annual Cost Savings</div>
-                <div class="roi-stat__num" id="roi-lkr-saved">LKR 2,700,000</div>
-              </div>
-              <a href="contact.html" class="btn btn--accent mt-16">
-                Request Custom Proposal for Your Land
-              </a>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 

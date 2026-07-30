@@ -46,7 +46,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
@@ -64,8 +64,8 @@
   <header class="nav" role="banner">
     <div class="nav__container">
       <a href="index.html" class="nav__logo" aria-label="Project Aurora home">
-        <img src="assets/generated/logo.svg" alt="Project Aurora Logo" class="nav__logo-img" width="36" height="36">
-        Project <span class="text-accent">Aurora</span>
+        <img src="assets/generated/logo.svg" alt="Project Aurora Logo" class="nav__logo-img" width="44" height="44">
+        Project <span class="nav__logo-dot">Aurora</span>
       </a>
 
       <nav aria-label="Primary navigation">
@@ -87,13 +87,22 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- ── Bespoke Editorial Hero Section ── -->
-    <section class="hero-page" style="background-image: url('assets/generated/hero/about-hero.png'); background-size: cover; background-position: center; min-height: 85vh;" aria-label="Hero">
+    <!-- ── Bespoke Editorial Motion Hero Section ── -->
+    <section class="hero-page hero-page--video motion-hero" aria-label="Hero">
+      <div class="motion-layer is-active" style="background-image: url('assets/generated/hero/motion-1.jpg');"></div>
+      <div class="motion-layer" style="background-image: url('assets/generated/hero/motion-2.jpg');"></div>
+      <div class="hero-video-overlay"></div>
       <div class="hero-page__container text-center">
         <span class="eyebrow text-accent" style="letter-spacing: 0.2em;">Bespoke Agri-Automation · Sri Lanka</span>
         <h1 class="hero-page__title" style="font-size: clamp(2.8rem, 6vw, 4.5rem); margin-bottom: 24px; font-weight: 500;">
           Precision Engineering for Sri Lanka’s <br>
-          <em>Estates, Greenhouses &amp; Fields</em>
+          <span class="text-rotator">
+            <em class="text-rotator__word is-active" style="color: var(--color-accent);">Tea Plantations</em>
+            <em class="text-rotator__word" style="color: var(--color-accent);">Paddy Fields</em>
+            <em class="text-rotator__word" style="color: var(--color-accent);">Coconut Estates</em>
+            <em class="text-rotator__word" style="color: var(--color-accent);">Smart Greenhouses</em>
+            <em class="text-rotator__word" style="color: var(--color-accent);">Local Farmers</em>
+          </span>
         </h1>
         <p class="hero-page__desc" style="max-width: 720px; margin: 0 auto 32px; color: rgba(255,255,255,0.9);">
           Project Aurora combines rugged IoT soil sensors, automated drip fertigation, and AI crop diagnostics engineered specifically for Sri Lanka's tropical climate and microclimates.

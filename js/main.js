@@ -26,10 +26,23 @@ document.addEventListener('DOMContentLoaded', () => {
   initViewfinderTabs();
   initSectionIndexObserver();
   initCinematicExperience();
-  initFullscreenNav();
   initScrollProgress();
   initROICalculator();
+  initMotionHero();
 });
+
+/* ── Smooth 60fps Motion Hero Engine ─────────────────────── */
+function initMotionHero() {
+  const layers = document.querySelectorAll('.motion-layer');
+  if (!layers.length) return;
+
+  let current = 0;
+  setInterval(() => {
+    layers[current].classList.remove('is-active');
+    current = (current + 1) % layers.length;
+    layers[current].classList.add('is-active');
+  }, 6000);
+}
 
 /* ── Interactive ROI & Savings Calculator ───────────────── */
 function initROICalculator() {
@@ -84,13 +97,10 @@ function initStickyNav() {
   const nav = document.querySelector('.nav');
   if (!nav) return;
 
-  // Interior pages are hardcoded with nav--scrolled in HTML to maintain
-  // a solid background at all times. Do not toggle it off on load/scroll.
-  if (nav.classList.contains('nav--scrolled')) {
-    return;
-  }
-
   const onScroll = () => {
+    if (nav.classList.contains('nav--open')) {
+      return;
+    }
     nav.classList.toggle('nav--scrolled', window.scrollY > 50);
   };
 

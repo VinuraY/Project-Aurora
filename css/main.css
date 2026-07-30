@@ -252,7 +252,7 @@ button, input, select, textarea {
   }
 }
 
-.nav--scrolled {
+.nav--scrolled:not(.nav--open) {
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -356,6 +356,22 @@ button, input, select, textarea {
   border-radius: 2px;
 }
 
+.nav__logo {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  font-size: var(--text-xl);
+  color: var(--color-surface);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  position: relative;
+  z-index: 1001;
+}
+
+.nav--scrolled .nav__logo {
+  color: var(--color-primary);
+}
+
 .nav__toggle {
   display: flex;
   flex-direction: column;
@@ -365,6 +381,8 @@ button, input, select, textarea {
   cursor: pointer;
   padding: var(--space-4);
   border-radius: var(--radius-sm);
+  position: relative;
+  z-index: 1001;
 }
 
 .nav__toggle:focus-visible {
@@ -376,6 +394,11 @@ button, input, select, textarea {
   display: block;
   width: var(--space-24);
   height: 2px;
+  background: var(--color-surface);
+}
+
+.nav--scrolled .nav__toggle span,
+.nav--open .nav__toggle span {
   background: var(--color-text-primary);
 }
 
@@ -385,21 +408,45 @@ button, input, select, textarea {
   }
 }
 
-/* Mobile menu open state */
-.nav--open .nav__list {
-  display: flex;
-  flex-direction: column;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--color-surface);
-  padding: 100px var(--space-32) var(--space-32);
-  gap: var(--space-24);
-  z-index: 999;
-  align-items: flex-start;
-  overflow-y: auto;
+/* Mobile menu open state — Full-screen centered modal */
+.nav--open {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: #ffffff !important;
+  z-index: 999999 !important;
+  overflow: hidden !important;
+}
+
+/* Override the container's space-between layout */
+.nav--open .nav__container {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Hide logo entirely */
+.nav--open .nav__logo {
+  display: none !important;
+}
+
+/* X button pinned top-right */
+.nav--open .nav__toggle {
+  position: absolute !important;
+  top: 20px !important;
+  right: 24px !important;
+  z-index: 1000001 !important;
+}
+
+.nav--open .nav__toggle span {
+  background: #0F172A !important;
 }
 
 .nav--open .nav__toggle span:nth-child(1) {
@@ -412,8 +459,51 @@ button, input, select, textarea {
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
+/* The <nav> element becomes the full-screen centering container */
+.nav--open nav[aria-label] {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* The <ul> stacks vertically, centered */
+.nav--open .nav__list {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: auto !important;
+  position: static !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Each <li> centered */
+.nav--open .nav__list li {
+  text-align: center !important;
+  width: auto !important;
+}
+
+/* Link styling */
 .nav--open .nav__link {
-  font-size: var(--text-xl);
+  color: #0F172A !important;
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  display: inline-block !important;
+  text-align: center !important;
+}
+
+/* CTA button in menu */
+.nav--open .nav__cta {
+  margin-top: 8px !important;
 }
 
 @media (min-width: 768px) {
@@ -426,7 +516,10 @@ button, input, select, textarea {
     flex-direction: row;
     z-index: auto;
   }
-  .nav--open .nav__link { font-size: var(--text-sm); }
+  .nav--open .nav__link {
+    font-size: var(--text-sm) !important;
+    margin-bottom: 0 !important;
+  }
 }
 
 /* ── Viewfinder Lens Frame & Aerial Hero ────────────────── */
@@ -1148,25 +1241,37 @@ button, input, select, textarea {
 }
 
 .hero-page--video {
-  min-height: 85vh;
+  min-height: 100vh;
+  height: 100vh;
   position: relative;
   overflow: hidden;
-  background: #000;
+  background: #13261c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 60px;
 }
 
-.hero-video-bg {
+.motion-layer {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1), transform 12s linear;
   z-index: 0;
+}
+
+.motion-layer.is-active {
+  opacity: 1;
+  transform: scale(1.02);
 }
 
 .hero-video-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(19, 38, 28, 0.4) 0%, rgba(19, 38, 28, 0.8) 100%);
+  background: linear-gradient(180deg, rgba(19, 38, 28, 0.35) 0%, rgba(19, 38, 28, 0.8) 100%);
   z-index: 1;
 }
 
