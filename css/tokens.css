@@ -6,21 +6,21 @@
 
 :root {
   /* ── Colors ── */
-  --color-primary:       #1A6B3A;
-  --color-primary-dark:  #114D28;
-  --color-primary-light: #EBF4ED;
-  --color-accent:        #C8973A;
-  --color-accent-text:   #8C6721;
-  --color-bg:            #F9FAFB;
-  --color-surface:       #FFFFFF;
-  --color-border:        #E2E8F0;
-  --color-text-primary:  #0F172A;
-  --color-text-muted:    #64748B;
+  --color-primary:       #1e392b;
+  --color-primary-dark:  #13261c;
+  --color-primary-light: #f5f3ed;
+  --color-accent:        #58503c;
+  --color-accent-text:   #58503c;
+  --color-bg:            #fbf9f3;
+  --color-surface:       #ffffff;
+  --color-border:        #dad7ce;
+  --color-text-primary:  #1e392b;
+  --color-text-muted:    #58503c;
   --color-success:       #10B981;
   --color-error:         #EF4444;
 
   /* ── Typography — Font Families ── */
-  --font-heading: 'Outfit', sans-serif;
+  --font-heading: 'Playfair Display', serif;
   --font-body:    'Inter', sans-serif;
 
   /* ── Typography — Font Sizes ── */
