@@ -465,25 +465,23 @@ button, input, select, textarea {
 .text-rotator__word {
   grid-area: 1 / 1;
   opacity: 0;
-  transform: translateY(20px);
-  pointer-events: none;
+  animation: rotate-word 12.5s infinite;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .text-rotator__word {
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
+.text-rotator__word:nth-child(1) { animation-delay: 0s; }
+.text-rotator__word:nth-child(2) { animation-delay: 2.5s; }
+.text-rotator__word:nth-child(3) { animation-delay: 5.0s; }
+.text-rotator__word:nth-child(4) { animation-delay: 7.5s; }
+.text-rotator__word:nth-child(5) { animation-delay: 10.0s; }
+
+@keyframes rotate-word {
+  0%, 16% { opacity: 1; transform: translateY(0); }
+  20%, 100% { opacity: 0; transform: translateY(-20px); }
 }
 
-.text-rotator__word.is-active {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.text-rotator__word.is-exiting {
-  opacity: 0;
-  transform: translateY(-20px);
+@media (prefers-reduced-motion: reduce) {
+  .text-rotator__word { animation: none; opacity: 0; }
+  .text-rotator__word:first-child { opacity: 1; transform: none; }
 }
 
 .hero-home__subtitle {
@@ -1299,16 +1297,15 @@ button, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   padding: var(--space-24) 0;
-  background: none;
-  border: none;
   cursor: pointer;
-  text-align: left;
   font-family: var(--font-heading);
   font-weight: var(--weight-heading);
   font-size: var(--text-lg);
   color: var(--color-text-primary);
   gap: var(--space-16);
 }
+.faq__question::-webkit-details-marker { display: none; }
+.faq__question { list-style: none; }
 
 .faq__question:focus-visible {
   outline: 2px solid var(--color-primary);
@@ -1321,25 +1318,10 @@ button, input, select, textarea {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .faq__icon {
-    transition: transform var(--transition);
-  }
+  .faq__icon { transition: transform var(--transition); }
 }
 
-.faq__item.is-open .faq__icon { transform: rotate(45deg); }
-
-.faq__answer {
-  max-height: 0;
-  overflow: hidden;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .faq__answer {
-    transition: max-height var(--transition);
-  }
-}
-
-.faq__item.is-open .faq__answer { max-height: 400px; }
+.faq__item[open] .faq__icon { transform: rotate(45deg); }
 
 .faq__answer-inner {
   color: var(--color-text-muted);

@@ -15,24 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initStickyNav();
   initMobileMenu();
   initScrollReveal();
-  initCountUp();
-  initFAQAccordion();
   initGalleryLightbox();
   initCaseStudyFilter();
   initGalleryFilter();
   initContactForm();
-  initTextRotator();
-  initImageProtection();
 });
 
-/* ── Image Protection ───────────────────────────────────── */
-function initImageProtection() {
-  document.addEventListener('contextmenu', e => {
-    if (e.target.tagName === 'IMG') {
-      e.preventDefault();
-    }
-  });
-}
 
 /* ── Sticky Nav ─────────────────────────────────────────── */
 function initStickyNav() {
@@ -123,97 +111,8 @@ function initScrollReveal() {
   els.forEach(el => observer.observe(el));
 }
 
-/* ── Text Rotator ───────────────────────────────────────── */
-function initTextRotator() {
-  const rotator = document.querySelector('.text-rotator');
-  if (!rotator) return;
-  
-  const words = rotator.querySelectorAll('.text-rotator__word');
-  if (words.length <= 1) return;
-  
-  // Respect prefers-reduced-motion
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return;
-  }
-  
-  let currentIndex = 0;
-  
-  setInterval(() => {
-    const currentWord = words[currentIndex];
-    const nextIndex = (currentIndex + 1) % words.length;
-    const nextWord = words[nextIndex];
-    
-    currentWord.classList.remove('is-active');
-    currentWord.classList.add('is-exiting');
-    
-    nextWord.classList.remove('is-exiting');
-    nextWord.classList.add('is-active');
-    
-    setTimeout(() => {
-      currentWord.classList.remove('is-exiting');
-    }, 500);
-    
-    currentIndex = nextIndex;
-  }, 2500);
-}
 
-/* ── Count-Up Animation ─────────────────────────────────── */
-function initCountUp() {
-  const numbers = document.querySelectorAll('.stats-bar__number[data-target]');
-  if (!numbers.length) return;
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        const el     = e.target;
-        const target = parseFloat(el.dataset.target);
-        const suffix = el.dataset.suffix || '';
-
-        if (prefersReduced) {
-          el.textContent = target + suffix;
-          observer.unobserve(el);
-          return;
-        }
-
-        const duration = 2000;
-        const start    = performance.now();
-
-        const step = (now) => {
-          const progress = Math.min((now - start) / duration, 1);
-          // Ease-out cubic
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const value  = target < 100
-            ? Math.round(eased * target * 10) / 10
-            : Math.round(eased * target);
-          el.textContent = value + suffix;
-          if (progress < 1) requestAnimationFrame(step);
-        };
-
-        requestAnimationFrame(step);
-        observer.unobserve(el);
-      });
-    },
-    { threshold: 0.5 }
-  );
-
-  numbers.forEach(n => observer.observe(n));
-}
-
-/* ── FAQ Accordion ──────────────────────────────────────── */
-function initFAQAccordion() {
-  document.querySelectorAll('.faq__item').forEach(item => {
-    const btn = item.querySelector('.faq__question');
-    if (!btn) return;
-
-    btn.addEventListener('click', () => {
-      const isOpen = item.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', String(isOpen));
-    });
-  });
-}
 
 /* ── Gallery Lightbox ───────────────────────────────────── */
 function initGalleryLightbox() {
